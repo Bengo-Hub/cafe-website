@@ -6,7 +6,7 @@ import { useEffect } from 'react';
 const VERA_WIDGET_URL = 'https://marketflow.codevertexafrica.com/widget/chat.js';
 const VERA_API_URL    = 'https://marketflowai.codevertexafrica.com';
 
-// Loads the Vera AI widget for the Urban Loft public site.
+// Loads the MarketFlow chat widget for the Urban Loft public site.
 // Uses useEffect so document.currentScript is properly set when chat.js
 // runs — next/script lazyOnload injects via its own scheduler and breaks
 // document.currentScript, so we inject manually like VeraWidget does.
@@ -20,7 +20,8 @@ export function VeraScript() {
     script.setAttribute('data-tenant',        'urban-loft');
     script.setAttribute('data-mode',          'tenant');
     script.setAttribute('data-api-url',       VERA_API_URL);
-    script.setAttribute('data-widget-title',  'Vera');
+    // The assistant carries the cafe's own name, with no "AI" (owner, 2026-12-03); "Vera" stays on Codevertex's sites.
+    script.setAttribute('data-widget-title',  SITE.name);
     script.setAttribute('data-subtitle',      SITE.name);
     script.setAttribute('data-persona',       'urban-loft-cafe');
     script.setAttribute('data-business-type', 'cafe');
