@@ -1,4 +1,7 @@
+import { PRIVATE_METADATA } from '@/lib/seo';
 import Link from 'next/link';
+
+export const metadata = { ...PRIVATE_METADATA, title: 'No access' };
 
 export default function UnauthorizedPage() {
   return (

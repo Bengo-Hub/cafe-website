@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next';
+import { CONTENT_UPDATED, SITE_URL } from '@/lib/seo';
 
 // Public pages only. The menu lives in the online store (ordering service), which has its own pages.
 const PAGES: [path: string, changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'], priority: number][] = [
@@ -18,10 +19,9 @@ const PAGES: [path: string, changeFrequency: MetadataRoute.Sitemap[number]['chan
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://theurbanloftcafe.com';
   return PAGES.map(([path, changeFrequency, priority]) => ({
-    url: `${baseUrl}${path}`,
-    lastModified: new Date(),
+    url: `${SITE_URL}${path}`,
+    lastModified: CONTENT_UPDATED,
     changeFrequency,
     priority,
   }));

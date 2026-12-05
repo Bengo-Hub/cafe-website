@@ -1,6 +1,7 @@
 import { Footer, Header } from '@/components/layout';
 import { Providers } from '@/components/providers/Providers';
 import { ChunkErrorHandler } from '@/components/ChunkErrorHandler';
+import { DEFAULT_OG_IMAGE, SITE_URL } from '@/lib/seo';
 import { SITE, clock } from '@/lib/site';
 import type { Metadata, Viewport } from 'next';
 import { Archivo } from 'next/font/google';
@@ -19,7 +20,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || 'https://theurbanloftcafe.com'),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: 'Urban Loft Cafe, Busia',
     template: '%s | Urban Loft Cafe',
@@ -60,14 +61,7 @@ export const metadata: Metadata = {
     description: 'Cafe and restaurant in Busia, open every day. Order online or book a table.',
     url: '/',
     siteName: 'Urban Loft Cafe',
-    images: [
-      {
-        url: '/images/home/og-dining-canopy.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'The dining area under the canopy at Urban Loft Cafe, Busia',
-      },
-    ],
+    images: [DEFAULT_OG_IMAGE],
     locale: 'en_KE',
     type: 'website',
   },
@@ -75,7 +69,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Urban Loft Cafe, Busia',
     description: 'Cafe and restaurant in Busia, open every day.',
-    images: ['/images/home/og-dining-canopy.jpg'],
+    images: [DEFAULT_OG_IMAGE.url],
   },
   robots: {
     index: true,
