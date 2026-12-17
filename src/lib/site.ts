@@ -5,7 +5,7 @@
 export const SITE = {
   name: 'Urban Loft Cafe',
   town: 'Busia',
-  phone: '0116010638',
+  phone: '0186473623',
   email: 'urbanloftc@gmail.com',
   /**
    * Fallback hours only. The real hours live in the tenant's account (auth-api metadata
@@ -41,7 +41,7 @@ export function clock(hhmm: string): string {
 }
 
 
-/** A Kenyan number as people write it: "+254116010638" or "0116010638" becomes "0116 010 638". */
+/** A Kenyan number as people write it: "+254186473623" or "0186473623" becomes "0186 473 623". */
 export function displayPhone(phone: string): string {
   let d = phone.replace(/\D/g, '');
   if (d.startsWith('254') && d.length === 12) d = `0${d.slice(3)}`;
